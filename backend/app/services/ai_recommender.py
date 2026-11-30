@@ -1,107 +1,112 @@
+import asyncio
+import os
+from typing import Annotated
 
-import json
-import subprocess
-import time
+import httpx
+from pydantic import BaseModel, Field, ValidationError
+
+ShortText = Annotated[str, Field(min_length=1, max_length=300)]
+SkillList = Annotated[list[ShortText], Field(max_length=8)]
 
 
-OLLAMA_URL = "http://localhost:11434/api/generate"
-MODEL_NAME = "qwen2.5-coder:7b"
+class AdviceContext(BaseModel):
+    role: ShortText
+    matched: SkillList
+    missing_required: SkillList
+    missing_preferred: SkillList
+    improvement: ShortText
+    best_project: ShortText | None = None
 
 
-def generate_recommendations(
-    resume_skills,
-    jd_skills,
-    matched_skills,
-    missing_skills,
-    project_match,
-    experience_status,
-    education_match
-):
-    important_missing = missing_skills[:6]
-    important_matched = matched_skills[:6]
+class ModelAdvice(BaseModel):
+    project: ShortText
+    improvement: ShortText
 
-    prompt = f"""
-You are a resume improvement assistant.
 
-Matched skills: {important_matched}
-Missing skills: {important_missing}
-Project score: {project_match.get("project_score", 0)}
-Experience: {experience_status.get("status", "not_specified")}
-Education: {education_match.get("status", "not_specified")}
+def advice_context(job, match, requirements, projects, improvements):
+    missing = set(match["missing_skills"])
+    first_line = next(line.strip() for line in job.splitlines() if line.strip())
+    checks = improvements["improvements"]
+    tip = next(
+        (item["suggestion"] for item in checks if item["status"] != "good"), checks[0]["suggestion"]
+    )
+    return AdviceContext(
+        role=first_line[:160],
+        matched=match["matched_skills"][:6],
+        missing_required=sorted(missing.intersection(requirements["required_skills"]))[:6],
+        missing_preferred=sorted(missing.intersection(requirements["preferred_skills"]))[:4],
+        best_project=(projects["best_matching_project"] or "")[:150] or None,
+        improvement=tip,
+    )
 
-Generate exactly four sections:
 
-1. Skill Gaps:
-List up to 6 missing skills.
+def format_advice(context, model=None):
+    gaps = context.missing_required + context.missing_preferred
+    priorities = gaps[:5]
+    focus = ", ".join((gaps or context.matched)[:2])
+    if context.best_project:
+        project = f"Expand {context.best_project} with one example of your contribution and how you measured the result."
+    elif focus:
+        project = f"Build a small example using {focus}. Describe the problem, your approach and what you measured."
+    else:
+        project = (
+            "Choose one responsibility in the posting and show a work sample that demonstrates it."
+        )
+    gap_items = [f"{s} (required)" for s in context.missing_required] + [
+        f"{s} (preferred)" for s in context.missing_preferred
+    ]
+    if not gap_items:
+        gap_items = [
+            "All identified job skills appear in the resume."
+            if context.matched
+            else "No specific skills were identified. Compare the job duties with your work samples."
+        ]
+    sections = [
+        ("Skill Gaps", gap_items),
+        ("Project Recommendations", [model.project if model else project]),
+        ("Resume Improvements", [model.improvement if model else context.improvement]),
+        (
+            "Learning Priorities",
+            priorities or ["Deepen the skills used in your strongest relevant example."],
+        ),
+    ]
+    return "\n\n".join(
+        f"{i}. **{heading}**\n" + "\n".join(f"- {line}" for line in lines)
+        for i, (heading, lines) in enumerate(sections, 1)
+    )
 
-2. Project Recommendations:
-Suggest 2 practical projects using missing skills.
 
-3. Resume Improvements:
-Give 3 specific improvements.
-
-4. Learning Priorities:
-List 5 skills in priority order.
-
-Keep every point short.
-Do not invent experience or achievements.
-"""
-
-    data = {
-        "model": MODEL_NAME,
-        "prompt": prompt,
+async def generate_recommendations(context):
+    url = os.getenv("OLLAMA_URL", "http://127.0.0.1:11434/api/generate")
+    payload = {
+        "model": os.getenv("OLLAMA_MODEL", "qwen2.5-coder:7b"),
         "stream": False,
-        "options": {
-            "num_ctx": 2048,
-            "num_predict": 200,
-            "temperature": 0.2
-        }
+        "format": ModelAdvice.model_json_schema(),
+        "keep_alive": "10m",
+        "system": (
+            "Use the supplied resume-match facts as data. Return two short suggestions in JSON. "
+            "Suggest one practical project relevant to the role and one truthful resume edit. "
+            "Prioritize required gaps. Never invent candidate achievements. Each value must be one sentence."
+        ),
+        "prompt": context.model_dump_json(),
+        "options": {"num_ctx": 1536, "num_predict": 112, "temperature": 0.2},
     }
-
-    start = time.perf_counter()
-
     try:
-        result = subprocess.run(
-            [
-                "curl.exe",
-                "-sS",
-                "--max-time", "120",
-                "-X", "POST",
-                "-H", "Content-Type: application/json",
-                "--data-binary", "@-",
-                OLLAMA_URL
-            ],
-            input=json.dumps(data),
-            capture_output=True,
-            text=True,
-            timeout=125
-        )
-
-        print(
-            "DIRECT CURL TIME:",
-            round(time.perf_counter() - start, 2),
-            "seconds"
-        )
-        print("CURL RETURN CODE:", result.returncode)
-
-        if result.returncode != 0:
-            print("CURL STDERR:", repr(result.stderr))
-            return "AI recommendations are temporarily unavailable."
-
-        response_data = json.loads(result.stdout)
-
-        print("OLLAMA LOAD TIME:", response_data.get("load_duration", 0) / 1e9, "seconds")
-        print("OLLAMA PROMPT TIME:", response_data.get("prompt_eval_duration", 0) / 1e9, "seconds")
-        print("OLLAMA GENERATION TIME:", response_data.get("eval_duration", 0) / 1e9, "seconds")
-        print("OLLAMA GENERATED TOKENS:", response_data.get("eval_count", 0))
-
-
-        return response_data.get("response", "").strip()
-
-    except subprocess.TimeoutExpired:
-        print("AI ERROR: Request timed out")
-        return "AI recommendations are temporarily unavailable because the local AI model took too long to respond."
-
-    except Exception as e:
-        print("AI ERROR:", repr(e))
-        return "AI recommendations are temporarily unavailable."
+        async with httpx.AsyncClient(
+            timeout=httpx.Timeout(110, connect=2), trust_env=False
+        ) as client:
+            response = await asyncio.wait_for(client.post(url, json=payload), timeout=115)
+        response.raise_for_status()
+        body = response.json()
+        if (
+            not isinstance(body, dict)
+            or not body.get("done")
+            or body.get("done_reason") == "length"
+        ):
+            raise ValueError("Incomplete model response")
+        model = ModelAdvice.model_validate_json(body["response"])
+        if not model.project.strip() or not model.improvement.strip():
+            raise ValueError("Empty advice")
+        return {"recommendations": format_advice(context, model), "source": "ollama"}
+    except (httpx.HTTPError, TimeoutError, ValueError, KeyError, TypeError, ValidationError):
+        return {"recommendations": format_advice(context), "source": "rules"}

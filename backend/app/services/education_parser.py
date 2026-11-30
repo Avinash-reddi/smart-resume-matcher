@@ -1,68 +1,103 @@
 import re
 
-
-DEGREE_PATTERNS = {
-    "bachelor": [
-        "bachelor",
-        "b.tech",
-        "btech",
-        "b.e",
-        "be",
-        "undergraduate"
-    ],
-    "master": [
-        "master",
-        "m.tech",
-        "mtech",
-        "m.e",
-        "me",
-        "postgraduate",
-        "mba",
-        "mca"
-    ],
-    "phd": [
-        "phd",
-        "doctorate",
-        "doctoral"
-    ]
+DEGREES = {
+    "associate": r"associate(?:['’]s)? (?:degree|of arts|of science)",
+    "bachelor": r"bachelor(?:['’]?s)?|undergraduate degree|b\.?\s?(?:tech|sc|com|eng|s|a)\.?|B\.?E\.?",
+    "master": r"master(?:['’]?s)?|mba|mca|m\.?\s?(?:tech|sc|eng|s|a)\.?|M\.?E\.?",
+    "phd": r"ph\.?d\.?|doctorate|doctoral degree",
 }
-
-
-FIELD_KEYWORDS = [
+FIELDS = (
     "computer science",
-    "computer science engineering",
     "information technology",
     "software engineering",
     "electronics",
-    "electrical",
-    "mechanical",
-    "civil",
+    "electrical engineering",
+    "mechanical engineering",
+    "civil engineering",
     "data science",
-    "artificial intelligence"
-]
+    "artificial intelligence",
+    "statistics",
+    "mathematics",
+    "business administration",
+    "finance",
+    "accounting",
+    "economics",
+    "marketing",
+    "design",
+    "engineering",
+    "nursing",
+    "psychology",
+    "human resources",
+    "communications",
+    "business",
+)
+FIELD_ALIASES = {
+    "computer science engineering": "computer science",
+    "cse": "computer science",
+    "math": "mathematics",
+    "maths": "mathematics",
+    "it": "information technology",
+}
 
 
-def extract_education_requirement(job_description: str):
-    text = job_description.lower()
+def degree_levels(text):
+    # BE, ME, MA, MS and BA are ambiguous in prose. Require uppercase for bare abbreviations.
+    text = re.sub(
+        r"\bMS(?=\s+(?:Excel|Office|Word|SQL|PowerPoint|Teams|Azure))",
+        "",
+        text,
+        flags=re.IGNORECASE,
+    )
+    text = re.sub(r"\b(?:be|me|ma|ms|ba|as|bs)\b", "", text)
+    return [
+        degree
+        for degree, pattern in DEGREES.items()
+        if re.search(r"(?<!\w)(?:" + pattern + r")(?!\w)", text, re.IGNORECASE)
+    ]
 
-    required_degree = None
 
-    for degree, patterns in DEGREE_PATTERNS.items():
-        for pattern in patterns:
-            if re.search(r"(?<!\w)" + re.escape(pattern) + r"(?!\w)", text):
-                required_degree = degree
-                break
+def fields_in(text):
+    variants = {**{field: field for field in FIELDS}, **FIELD_ALIASES}
+    pattern = (
+        r"\b(?:" + "|".join(re.escape(s) for s in sorted(variants, key=len, reverse=True)) + r")\b"
+    )
+    text = re.sub(r"\bit\b", "", text)
+    return sorted(
+        {variants[match.group().lower()] for match in re.finditer(pattern, text, re.IGNORECASE)}
+    )
 
-        if required_degree:
-            break
 
-    required_fields = []
-
-    for field in FIELD_KEYWORDS:
-        if field in text:
-            required_fields.append(field)
-
+def extract_education_requirement(job_description):
+    levels, fields = [], set()
+    equivalent = False
+    optional = False
+    for line in re.split(r"[\n;]|(?<=[.!?])\s+(?=[A-Z])", job_description):
+        if re.match(r"\s*(?:preferred|nice[- ]to[- ]have|bonus)\b", line, re.IGNORECASE):
+            optional = True
+        if re.match(
+            r"\s*(?:requirements|required|education|qualifications|must[- ]have)\b",
+            line,
+            re.IGNORECASE,
+        ):
+            optional = False
+        if optional:
+            continue
+        # Optional qualifications on the same line should not impose a second degree.
+        for part in re.split(r",\s*(?=(?:a )?(?:master|phd|bachelor))", line, flags=re.IGNORECASE):
+            if re.search(
+                r"\b(?:preferred|desirable|optional|no degree required)\b", part, re.IGNORECASE
+            ):
+                continue
+            found = degree_levels(part)
+            if found or re.search(r"\bdegree in\b", part, re.IGNORECASE):
+                levels.extend(found)
+                fields.update(fields_in(part))
+                equivalent |= bool(
+                    re.search(r"equivalent (?:work |practical )?experience", line, re.IGNORECASE)
+                )
+    degree = next((d for d in DEGREES if d in levels), None)
     return {
-        "required_degree": required_degree,
-        "required_fields": sorted(set(required_fields))
+        "required_degree": degree,
+        "required_fields": sorted(fields),
+        "or_equivalent_experience": equivalent,
     }

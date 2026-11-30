@@ -38,3 +38,6 @@ Thumbs.db
 test_curl.py
 test_ollama.py
 test_powershell.py
+# Recreate the packaged MiniLM assets with python backend/prepare_model.py
+backend/models/minilm/model.onnx
+backend/models/minilm/tokenizer.json

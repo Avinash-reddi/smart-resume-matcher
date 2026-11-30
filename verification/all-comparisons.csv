@@ -1,0 +1,226 @@
+job,resume,score,skills,semantic,project,matched,missing,time_ms
+QA automation,QA automation,69.99,80.0,63.29,46.67,"api testing, regression testing, selenium",jenkins,185.77
+QA automation,Manual QA,7.95,0.0,39.77,0.0,,"api testing, jenkins, regression testing, selenium",25.67
+QA automation,Data analytics,4.62,0.0,23.08,0.0,,"api testing, jenkins, regression testing, selenium",25.27
+QA automation,Data engineering,6.53,0.0,32.63,0.0,,"api testing, jenkins, regression testing, selenium",23.6
+QA automation,Data science,5.67,0.0,28.34,0.0,,"api testing, jenkins, regression testing, selenium",21.78
+QA automation,Generative AI,4.78,0.0,23.9,0.0,,"api testing, jenkins, regression testing, selenium",22.59
+QA automation,Java backend,5.68,0.0,28.41,0.0,,"api testing, jenkins, regression testing, selenium",20.93
+QA automation,Frontend,6.14,0.0,30.71,0.0,,"api testing, jenkins, regression testing, selenium",22.21
+QA automation,DevOps,5.1,0.0,25.5,0.0,,"api testing, jenkins, regression testing, selenium",24.4
+QA automation,Product design,5.16,0.0,25.8,0.0,,"api testing, jenkins, regression testing, selenium",19.49
+QA automation,Financial accounting,4.86,0.0,24.31,0.0,,"api testing, jenkins, regression testing, selenium",19.47
+QA automation,Digital marketing,5.41,0.0,27.07,0.0,,"api testing, jenkins, regression testing, selenium",18.14
+QA automation,Mechanical design,4.22,0.0,21.1,0.0,,"api testing, jenkins, regression testing, selenium",19.89
+QA automation,Human resources,4.5,0.0,22.49,0.0,,"api testing, jenkins, regression testing, selenium",20.16
+QA automation,Clinical nursing,2.6,0.0,12.99,0.0,,"api testing, jenkins, regression testing, selenium",18.74
+Manual QA,QA automation,10.5,0.0,52.5,0.0,,"exploratory testing, jira, manual testing, testrail",20.38
+Manual QA,Manual QA,71.03,80.0,68.48,46.67,"exploratory testing, jira, manual testing",testrail,19.66
+Manual QA,Data analytics,6.31,0.0,31.57,0.0,,"exploratory testing, jira, manual testing, testrail",19.44
+Manual QA,Data engineering,5.92,0.0,29.59,0.0,,"exploratory testing, jira, manual testing, testrail",24.1
+Manual QA,Data science,5.96,0.0,29.82,0.0,,"exploratory testing, jira, manual testing, testrail",23.48
+Manual QA,Generative AI,7.17,0.0,35.87,0.0,,"exploratory testing, jira, manual testing, testrail",23.38
+Manual QA,Java backend,6.45,0.0,32.24,0.0,,"exploratory testing, jira, manual testing, testrail",20.2
+Manual QA,Frontend,6.86,0.0,34.28,0.0,,"exploratory testing, jira, manual testing, testrail",19.43
+Manual QA,DevOps,5.51,0.0,27.54,0.0,,"exploratory testing, jira, manual testing, testrail",23.05
+Manual QA,Product design,9.18,0.0,45.9,0.0,,"exploratory testing, jira, manual testing, testrail",20.62
+Manual QA,Financial accounting,6.68,0.0,33.38,0.0,,"exploratory testing, jira, manual testing, testrail",17.79
+Manual QA,Digital marketing,5.44,0.0,27.21,0.0,,"exploratory testing, jira, manual testing, testrail",17.78
+Manual QA,Mechanical design,6.92,0.0,34.6,0.0,,"exploratory testing, jira, manual testing, testrail",18.74
+Manual QA,Human resources,7.74,0.0,38.69,0.0,,"exploratory testing, jira, manual testing, testrail",20.57
+Manual QA,Clinical nursing,6.0,0.0,30.02,0.0,,"exploratory testing, jira, manual testing, testrail",17.9
+Data analytics,QA automation,6.33,0.0,31.63,0.0,,"excel, power bi, sql, tableau",20.04
+Data analytics,Manual QA,6.87,0.0,34.34,0.0,,"excel, power bi, sql, tableau",21.96
+Data analytics,Data analytics,70.08,80.0,63.75,46.67,"excel, power bi, sql",tableau,22.5
+Data analytics,Data engineering,8.01,0.0,40.06,0.0,,"excel, power bi, sql, tableau",23.03
+Data analytics,Data science,6.24,0.0,31.22,0.0,,"excel, power bi, sql, tableau",23.51
+Data analytics,Generative AI,6.51,0.0,32.55,0.0,,"excel, power bi, sql, tableau",22.04
+Data analytics,Java backend,8.6,0.0,43.0,0.0,,"excel, power bi, sql, tableau",21.58
+Data analytics,Frontend,4.96,0.0,24.79,0.0,,"excel, power bi, sql, tableau",21.5
+Data analytics,DevOps,3.66,0.0,18.29,0.0,,"excel, power bi, sql, tableau",22.25
+Data analytics,Product design,5.17,0.0,25.84,0.0,,"excel, power bi, sql, tableau",21.06
+Data analytics,Financial accounting,7.86,0.0,39.32,0.0,,"excel, power bi, sql, tableau",18.67
+Data analytics,Digital marketing,9.08,0.0,45.42,0.0,,"excel, power bi, sql, tableau",17.52
+Data analytics,Mechanical design,5.19,0.0,25.97,0.0,,"excel, power bi, sql, tableau",19.37
+Data analytics,Human resources,6.97,0.0,34.85,0.0,,"excel, power bi, sql, tableau",23.47
+Data analytics,Clinical nursing,4.98,0.0,24.88,0.0,,"excel, power bi, sql, tableau",19.14
+Data engineering,QA automation,5.45,0.0,27.25,0.0,,"airflow, dbt, etl, snowflake",19.52
+Data engineering,Manual QA,4.56,0.0,22.81,0.0,,"airflow, dbt, etl, snowflake",19.89
+Data engineering,Data analytics,6.1,0.0,30.51,0.0,,"airflow, dbt, etl, snowflake",22.71
+Data engineering,Data engineering,75.75,80.0,68.75,70.0,"airflow, etl, snowflake",dbt,23.93
+Data engineering,Data science,5.27,0.0,26.35,0.0,,"airflow, dbt, etl, snowflake",31.84
+Data engineering,Generative AI,7.59,0.0,37.95,0.0,,"airflow, dbt, etl, snowflake",23.1
+Data engineering,Java backend,6.04,0.0,30.22,0.0,,"airflow, dbt, etl, snowflake",21.23
+Data engineering,Frontend,5.42,0.0,27.11,0.0,,"airflow, dbt, etl, snowflake",21.66
+Data engineering,DevOps,7.02,0.0,35.11,0.0,,"airflow, dbt, etl, snowflake",19.33
+Data engineering,Product design,4.38,0.0,21.92,0.0,,"airflow, dbt, etl, snowflake",22.02
+Data engineering,Financial accounting,3.76,0.0,18.78,0.0,,"airflow, dbt, etl, snowflake",21.05
+Data engineering,Digital marketing,5.39,0.0,26.93,0.0,,"airflow, dbt, etl, snowflake",26.45
+Data engineering,Mechanical design,6.08,0.0,30.4,0.0,,"airflow, dbt, etl, snowflake",19.33
+Data engineering,Human resources,5.29,0.0,26.45,0.0,,"airflow, dbt, etl, snowflake",17.84
+Data engineering,Clinical nursing,3.27,0.0,16.34,0.0,,"airflow, dbt, etl, snowflake",17.36
+Data science,QA automation,7.31,0.0,36.53,0.0,,"hypothesis testing, python, pytorch, scikit-learn",19.5
+Data science,Manual QA,5.15,0.0,25.74,0.0,,"hypothesis testing, python, pytorch, scikit-learn",21.96
+Data science,Data analytics,6.59,0.0,32.93,0.0,,"hypothesis testing, python, pytorch, scikit-learn",24.52
+Data science,Data engineering,7.21,0.0,36.07,0.0,,"hypothesis testing, python, pytorch, scikit-learn",20.74
+Data science,Data science,70.42,80.0,65.45,46.67,"hypothesis testing, python, scikit-learn",pytorch,20.21
+Data science,Generative AI,6.78,0.0,33.89,0.0,,"hypothesis testing, python, pytorch, scikit-learn",22.96
+Data science,Java backend,4.7,0.0,23.51,0.0,,"hypothesis testing, python, pytorch, scikit-learn",26.4
+Data science,Frontend,5.36,0.0,26.78,0.0,,"hypothesis testing, python, pytorch, scikit-learn",21.64
+Data science,DevOps,4.62,0.0,23.11,0.0,,"hypothesis testing, python, pytorch, scikit-learn",20.83
+Data science,Product design,5.66,0.0,28.3,0.0,,"hypothesis testing, python, pytorch, scikit-learn",20.08
+Data science,Financial accounting,5.02,0.0,25.1,0.0,,"hypothesis testing, python, pytorch, scikit-learn",19.46
+Data science,Digital marketing,5.83,0.0,29.13,0.0,,"hypothesis testing, python, pytorch, scikit-learn",20.77
+Data science,Mechanical design,5.93,0.0,29.67,0.0,,"hypothesis testing, python, pytorch, scikit-learn",19.92
+Data science,Human resources,4.47,0.0,22.35,0.0,,"hypothesis testing, python, pytorch, scikit-learn",16.81
+Data science,Clinical nursing,4.4,0.0,21.98,0.0,,"hypothesis testing, python, pytorch, scikit-learn",17.65
+Generative AI,QA automation,4.69,0.0,23.45,0.0,,"anthropic api, fastapi, rag, vector databases",18.65
+Generative AI,Manual QA,4.66,0.0,23.29,0.0,,"anthropic api, fastapi, rag, vector databases",20.58
+Generative AI,Data analytics,4.26,0.0,21.3,0.0,,"anthropic api, fastapi, rag, vector databases",24.83
+Generative AI,Data engineering,5.53,0.0,27.65,0.0,,"anthropic api, fastapi, rag, vector databases",22.55
+Generative AI,Data science,4.89,0.0,24.47,0.0,,"anthropic api, fastapi, rag, vector databases",22.48
+Generative AI,Generative AI,73.17,80.0,55.83,70.0,"fastapi, rag, vector databases",anthropic api,22.68
+Generative AI,Java backend,3.3,0.0,16.52,0.0,,"anthropic api, fastapi, rag, vector databases",20.5
+Generative AI,Frontend,5.21,0.0,26.06,0.0,,"anthropic api, fastapi, rag, vector databases",21.92
+Generative AI,DevOps,3.42,0.0,17.12,0.0,,"anthropic api, fastapi, rag, vector databases",19.86
+Generative AI,Product design,3.67,0.0,18.33,0.0,,"anthropic api, fastapi, rag, vector databases",20.66
+Generative AI,Financial accounting,3.51,0.0,17.56,0.0,,"anthropic api, fastapi, rag, vector databases",19.98
+Generative AI,Digital marketing,4.85,0.0,24.27,0.0,,"anthropic api, fastapi, rag, vector databases",18.46
+Generative AI,Mechanical design,4.41,0.0,22.06,0.0,,"anthropic api, fastapi, rag, vector databases",19.4
+Generative AI,Human resources,2.75,0.0,13.73,0.0,,"anthropic api, fastapi, rag, vector databases",17.76
+Generative AI,Clinical nursing,1.32,0.0,6.6,0.0,,"anthropic api, fastapi, rag, vector databases",17.57
+Java backend,QA automation,3.3,0.0,16.49,0.0,,"java, kubernetes, postgresql, spring boot",21.16
+Java backend,Manual QA,3.42,0.0,17.1,0.0,,"java, kubernetes, postgresql, spring boot",25.42
+Java backend,Data analytics,2.44,0.0,12.18,0.0,,"java, kubernetes, postgresql, spring boot",22.1
+Java backend,Data engineering,2.78,0.0,13.91,0.0,,"java, kubernetes, postgresql, spring boot",20.24
+Java backend,Data science,1.7,0.0,8.52,0.0,,"java, kubernetes, postgresql, spring boot",21.0
+Java backend,Generative AI,2.01,0.0,10.04,0.0,,"java, kubernetes, postgresql, spring boot",23.53
+Java backend,Java backend,73.69,80.0,58.43,70.0,"java, postgresql, spring boot",kubernetes,21.02
+Java backend,Frontend,1.85,0.0,9.23,0.0,,"java, kubernetes, postgresql, spring boot",22.31
+Java backend,DevOps,3.42,0.0,17.08,0.0,,"java, kubernetes, postgresql, spring boot",21.65
+Java backend,Product design,0.14,0.0,0.71,0.0,,"java, kubernetes, postgresql, spring boot",20.71
+Java backend,Financial accounting,3.71,0.0,18.54,0.0,,"java, kubernetes, postgresql, spring boot",19.09
+Java backend,Digital marketing,1.11,0.0,5.57,0.0,,"java, kubernetes, postgresql, spring boot",18.04
+Java backend,Mechanical design,0.0,0.0,0.0,0.0,,"java, kubernetes, postgresql, spring boot",22.71
+Java backend,Human resources,0.87,0.0,4.35,0.0,,"java, kubernetes, postgresql, spring boot",20.15
+Java backend,Clinical nursing,0.0,0.0,0.0,0.0,,"java, kubernetes, postgresql, spring boot",18.55
+Frontend,QA automation,3.17,0.0,15.85,0.0,,"css, cypress, react, typescript",27.21
+Frontend,Manual QA,0.08,0.0,0.42,0.0,,"css, cypress, react, typescript",20.55
+Frontend,Data analytics,0.21,0.0,1.05,0.0,,"css, cypress, react, typescript",21.84
+Frontend,Data engineering,1.45,0.0,7.23,0.0,,"css, cypress, react, typescript",21.44
+Frontend,Data science,1.09,0.0,5.43,0.0,,"css, cypress, react, typescript",21.02
+Frontend,Generative AI,0.96,0.0,4.82,0.0,,"css, cypress, react, typescript",22.88
+Frontend,Java backend,3.5,0.0,17.51,0.0,,"css, cypress, react, typescript",21.07
+Frontend,Frontend,66.58,80.0,46.26,46.67,"css, react, typescript",cypress,20.77
+Frontend,DevOps,2.74,0.0,13.7,0.0,,"css, cypress, react, typescript",21.84
+Frontend,Product design,3.13,0.0,15.64,0.0,,"css, cypress, react, typescript",24.35
+Frontend,Financial accounting,1.57,0.0,7.85,0.0,,"css, cypress, react, typescript",18.84
+Frontend,Digital marketing,0.49,0.0,2.43,0.0,,"css, cypress, react, typescript",18.59
+Frontend,Mechanical design,2.38,0.0,11.88,0.0,,"css, cypress, react, typescript",19.68
+Frontend,Human resources,0.0,0.0,0.0,0.0,,"css, cypress, react, typescript",24.58
+Frontend,Clinical nursing,0.57,0.0,2.83,0.0,,"css, cypress, react, typescript",18.5
+DevOps,QA automation,2.44,0.0,12.19,0.0,,"aws, docker, grafana, terraform",18.28
+DevOps,Manual QA,2.24,0.0,11.2,0.0,,"aws, docker, grafana, terraform",20.22
+DevOps,Data analytics,2.02,0.0,10.12,0.0,,"aws, docker, grafana, terraform",22.23
+DevOps,Data engineering,4.06,0.0,20.29,0.0,,"aws, docker, grafana, terraform",20.01
+DevOps,Data science,2.99,0.0,14.96,0.0,,"aws, docker, grafana, terraform",24.75
+DevOps,Generative AI,3.22,0.0,16.08,0.0,,"aws, docker, grafana, terraform",24.46
+DevOps,Java backend,4.32,0.0,21.59,0.0,,"aws, docker, grafana, terraform",24.77
+DevOps,Frontend,3.66,0.0,18.3,0.0,,"aws, docker, grafana, terraform",20.71
+DevOps,DevOps,75.14,80.0,65.71,70.0,"aws, docker, terraform",grafana,21.38
+DevOps,Product design,0.69,0.0,3.46,0.0,,"aws, docker, grafana, terraform",20.55
+DevOps,Financial accounting,2.36,0.0,11.81,0.0,,"aws, docker, grafana, terraform",19.12
+DevOps,Digital marketing,2.87,0.0,14.36,0.0,,"aws, docker, grafana, terraform",20.91
+DevOps,Mechanical design,2.7,0.0,13.5,0.0,,"aws, docker, grafana, terraform",20.13
+DevOps,Human resources,1.31,0.0,6.56,0.0,,"aws, docker, grafana, terraform",20.46
+DevOps,Clinical nursing,1.08,0.0,5.42,0.0,,"aws, docker, grafana, terraform",17.85
+Product design,QA automation,5.89,0.0,29.47,0.0,,"design systems, figma, prototyping, usability testing, user research",18.44
+Product design,Manual QA,7.9,0.0,39.49,0.0,,"design systems, figma, prototyping, usability testing, user research",22.15
+Product design,Data analytics,5.8,0.0,29.02,0.0,,"design systems, figma, prototyping, usability testing, user research",23.56
+Product design,Data engineering,5.95,0.0,29.75,0.0,,"design systems, figma, prototyping, usability testing, user research",25.72
+Product design,Data science,5.67,0.0,28.37,0.0,,"design systems, figma, prototyping, usability testing, user research",20.38
+Product design,Generative AI,5.53,0.0,27.63,0.0,,"design systems, figma, prototyping, usability testing, user research",21.72
+Product design,Java backend,5.66,0.0,28.3,0.0,,"design systems, figma, prototyping, usability testing, user research",22.1
+Product design,Frontend,7.61,0.0,38.07,0.0,,"design systems, figma, prototyping, usability testing, user research",22.05
+Product design,DevOps,4.94,0.0,24.68,0.0,,"design systems, figma, prototyping, usability testing, user research",37.66
+Product design,Product design,68.95,80.0,69.76,35.0,"figma, prototyping, usability testing, user research",design systems,24.61
+Product design,Financial accounting,3.97,0.0,19.84,0.0,,"design systems, figma, prototyping, usability testing, user research",25.88
+Product design,Digital marketing,5.33,0.0,26.67,0.0,,"design systems, figma, prototyping, usability testing, user research",28.82
+Product design,Mechanical design,7.49,0.0,37.45,0.0,,"design systems, figma, prototyping, usability testing, user research",18.92
+Product design,Human resources,2.9,0.0,14.51,0.0,,"design systems, figma, prototyping, usability testing, user research",18.84
+Product design,Clinical nursing,3.24,0.0,16.18,0.0,,"design systems, figma, prototyping, usability testing, user research",20.15
+Financial accounting,QA automation,3.86,0.0,19.3,0.0,,"financial reporting, payroll, quickbooks, reconciliation",23.0
+Financial accounting,Manual QA,3.8,0.0,18.98,0.0,,"financial reporting, payroll, quickbooks, reconciliation",25.25
+Financial accounting,Data analytics,7.69,0.0,38.43,0.0,,"financial reporting, payroll, quickbooks, reconciliation",23.12
+Financial accounting,Data engineering,5.93,0.0,29.63,0.0,,"financial reporting, payroll, quickbooks, reconciliation",21.98
+Financial accounting,Data science,5.22,0.0,26.08,0.0,,"financial reporting, payroll, quickbooks, reconciliation",24.06
+Financial accounting,Generative AI,4.92,0.0,24.6,0.0,,"financial reporting, payroll, quickbooks, reconciliation",28.53
+Financial accounting,Java backend,6.49,0.0,32.45,0.0,,"financial reporting, payroll, quickbooks, reconciliation",23.27
+Financial accounting,Frontend,4.62,0.0,23.11,0.0,,"financial reporting, payroll, quickbooks, reconciliation",18.99
+Financial accounting,DevOps,3.58,0.0,17.91,0.0,,"financial reporting, payroll, quickbooks, reconciliation",23.22
+Financial accounting,Product design,4.02,0.0,20.12,0.0,,"financial reporting, payroll, quickbooks, reconciliation",30.6
+Financial accounting,Financial accounting,71.02,80.0,68.47,46.67,"financial reporting, quickbooks, reconciliation",payroll,24.73
+Financial accounting,Digital marketing,5.59,0.0,27.97,0.0,,"financial reporting, payroll, quickbooks, reconciliation",18.26
+Financial accounting,Mechanical design,5.39,0.0,26.96,0.0,,"financial reporting, payroll, quickbooks, reconciliation",24.2
+Financial accounting,Human resources,4.55,0.0,22.75,0.0,,"financial reporting, payroll, quickbooks, reconciliation",20.75
+Financial accounting,Clinical nursing,4.62,0.0,23.09,0.0,,"financial reporting, payroll, quickbooks, reconciliation",21.42
+Digital marketing,QA automation,3.63,0.0,18.15,0.0,,"copywriting, google ads, google analytics, seo",23.32
+Digital marketing,Manual QA,2.06,0.0,10.28,0.0,,"copywriting, google ads, google analytics, seo",29.39
+Digital marketing,Data analytics,4.68,0.0,23.38,0.0,,"copywriting, google ads, google analytics, seo",24.52
+Digital marketing,Data engineering,3.79,0.0,18.93,0.0,,"copywriting, google ads, google analytics, seo",27.46
+Digital marketing,Data science,3.78,0.0,18.89,0.0,,"copywriting, google ads, google analytics, seo",22.09
+Digital marketing,Generative AI,4.68,0.0,23.4,0.0,,"copywriting, google ads, google analytics, seo",23.97
+Digital marketing,Java backend,4.21,0.0,21.03,0.0,,"copywriting, google ads, google analytics, seo",22.35
+Digital marketing,Frontend,3.29,0.0,16.43,0.0,,"copywriting, google ads, google analytics, seo",21.13
+Digital marketing,DevOps,3.96,0.0,19.79,0.0,,"copywriting, google ads, google analytics, seo",20.47
+Digital marketing,Product design,2.6,0.0,13.01,0.0,,"copywriting, google ads, google analytics, seo",20.15
+Digital marketing,Financial accounting,3.06,0.0,15.32,0.0,,"copywriting, google ads, google analytics, seo",19.57
+Digital marketing,Digital marketing,67.82,80.0,52.47,46.67,"copywriting, google analytics, seo",google ads,18.97
+Digital marketing,Mechanical design,0.99,0.0,4.93,0.0,,"copywriting, google ads, google analytics, seo",19.25
+Digital marketing,Human resources,2.44,0.0,12.18,0.0,,"copywriting, google ads, google analytics, seo",23.27
+Digital marketing,Clinical nursing,0.07,0.0,0.36,0.0,,"copywriting, google ads, google analytics, seo",20.95
+Mechanical design,QA automation,4.62,0.0,23.11,0.0,,"ansys, autocad, solidworks",46.6
+Mechanical design,Manual QA,3.46,0.0,17.31,0.0,,"ansys, autocad, solidworks",21.26
+Mechanical design,Data analytics,3.53,0.0,17.65,0.0,,"ansys, autocad, solidworks",26.54
+Mechanical design,Data engineering,6.43,0.0,32.15,0.0,,"ansys, autocad, solidworks",30.47
+Mechanical design,Data science,4.47,0.0,22.33,0.0,,"ansys, autocad, solidworks",65.57
+Mechanical design,Generative AI,4.39,0.0,21.97,0.0,,"ansys, autocad, solidworks",44.9
+Mechanical design,Java backend,4.26,0.0,21.3,0.0,,"ansys, autocad, solidworks",23.41
+Mechanical design,Frontend,7.06,0.0,35.29,0.0,,"ansys, autocad, solidworks",23.3
+Mechanical design,DevOps,3.2,0.0,16.02,0.0,,"ansys, autocad, solidworks",24.17
+Mechanical design,Product design,6.23,0.0,31.13,0.0,,"ansys, autocad, solidworks",23.65
+Mechanical design,Financial accounting,4.59,0.0,22.93,0.0,,"ansys, autocad, solidworks",66.48
+Mechanical design,Digital marketing,2.78,0.0,13.9,0.0,,"ansys, autocad, solidworks",31.03
+Mechanical design,Mechanical design,74.94,80.0,64.71,70.0,"autocad, solidworks",ansys,27.73
+Mechanical design,Human resources,1.71,0.0,8.55,0.0,,"ansys, autocad, solidworks",30.19
+Mechanical design,Clinical nursing,3.63,0.0,18.14,0.0,,"ansys, autocad, solidworks",34.19
+Human resources,QA automation,5.73,0.0,28.64,0.0,,"employee relations, onboarding, recruiting, workday",33.51
+Human resources,Manual QA,4.53,0.0,22.63,0.0,,"employee relations, onboarding, recruiting, workday",25.5
+Human resources,Data analytics,7.36,0.0,36.81,0.0,,"employee relations, onboarding, recruiting, workday",25.4
+Human resources,Data engineering,7.73,0.0,38.64,0.0,,"employee relations, onboarding, recruiting, workday",28.57
+Human resources,Data science,6.43,0.0,32.15,0.0,,"employee relations, onboarding, recruiting, workday",23.0
+Human resources,Generative AI,6.74,0.0,33.69,0.0,,"employee relations, onboarding, recruiting, workday",25.04
+Human resources,Java backend,6.13,0.0,30.67,0.0,,"employee relations, onboarding, recruiting, workday",30.78
+Human resources,Frontend,6.82,0.0,34.09,0.0,,"employee relations, onboarding, recruiting, workday",26.15
+Human resources,DevOps,6.74,0.0,33.72,0.0,,"employee relations, onboarding, recruiting, workday",22.05
+Human resources,Product design,26.8,26.67,30.64,23.33,onboarding,"employee relations, recruiting, workday",27.3
+Human resources,Financial accounting,6.81,0.0,34.04,0.0,,"employee relations, onboarding, recruiting, workday",27.17
+Human resources,Digital marketing,6.97,0.0,34.84,0.0,,"employee relations, onboarding, recruiting, workday",21.89
+Human resources,Mechanical design,6.78,0.0,33.89,0.0,,"employee relations, onboarding, recruiting, workday",21.06
+Human resources,Human resources,68.12,80.0,53.97,46.67,"employee relations, onboarding, recruiting",workday,20.99
+Human resources,Clinical nursing,4.44,0.0,22.21,0.0,,"employee relations, onboarding, recruiting, workday",19.98
+Clinical nursing,QA automation,3.53,0.0,17.66,0.0,,"epic, medication administration, patient assessment, wound care",27.9
+Clinical nursing,Manual QA,2.68,0.0,13.39,0.0,,"epic, medication administration, patient assessment, wound care",22.35
+Clinical nursing,Data analytics,4.4,0.0,22.02,0.0,,"epic, medication administration, patient assessment, wound care",23.16
+Clinical nursing,Data engineering,3.29,0.0,16.45,0.0,,"epic, medication administration, patient assessment, wound care",23.14
+Clinical nursing,Data science,2.73,0.0,13.64,0.0,,"epic, medication administration, patient assessment, wound care",22.1
+Clinical nursing,Generative AI,5.08,0.0,25.41,0.0,,"epic, medication administration, patient assessment, wound care",27.03
+Clinical nursing,Java backend,2.83,0.0,14.13,0.0,,"epic, medication administration, patient assessment, wound care",22.57
+Clinical nursing,Frontend,5.09,0.0,25.44,0.0,,"epic, medication administration, patient assessment, wound care",22.9
+Clinical nursing,DevOps,2.23,0.0,11.16,0.0,,"epic, medication administration, patient assessment, wound care",24.66
+Clinical nursing,Product design,3.74,0.0,18.69,0.0,,"epic, medication administration, patient assessment, wound care",32.58
+Clinical nursing,Financial accounting,4.55,0.0,22.74,0.0,,"epic, medication administration, patient assessment, wound care",21.49
+Clinical nursing,Digital marketing,3.35,0.0,16.77,0.0,,"epic, medication administration, patient assessment, wound care",36.76
+Clinical nursing,Mechanical design,5.79,0.0,28.96,0.0,,"epic, medication administration, patient assessment, wound care",20.73
+Clinical nursing,Human resources,4.6,0.0,23.01,0.0,,"epic, medication administration, patient assessment, wound care",20.62
+Clinical nursing,Clinical nursing,70.16,80.0,64.13,46.67,"medication administration, patient assessment, wound care",epic,18.95

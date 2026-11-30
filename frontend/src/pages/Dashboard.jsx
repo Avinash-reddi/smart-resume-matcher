@@ -1,5 +1,5 @@
 import ResumeImprovement from "../components/ResumeImprovement/ResumeImprovement"
-import { useState } from "react"
+import { useEffect, useRef, useState } from "react"
 import ResumeUpload from "../components/ResumeUpload/ResumeUpload"
 import JobDescription from "../components/JobDescription/JobDescription"
 import MatchScore from "../components/MatchScore/MatchScore"
@@ -8,20 +8,29 @@ import ProjectAnalysis from "../components/ProjectAnalysis/ProjectAnalysis"
 import ExperienceEducation from "../components/ExperienceEducation/ExperienceEducation"
 import AIRecommendations from "../components/AIRecommendations/AIRecommendations"
 import "./Dashboard.css"
-import { analyzeResume } from "../services/api"
+import { analyzeResume, fetchRecommendations } from "../services/api"
 
 
 function Dashboard() {
   const [resumeFile, setResumeFile] = useState(null)
   const [jobDescription, setJobDescription] = useState("")
   const [isAnalyzing, setIsAnalyzing] = useState(false)
-  const [hasAnalyzed, setHasAnalyzed] = useState(false)
+  const request = useRef(null)
+  const [advice, setAdvice] = useState(null)
+  useEffect(() => () => request.current?.abort(), [])
   const [error, setError] = useState("")
   const [analysisResult, setAnalysisResult] = useState(null)
 
-  const handleAnalyze = async () => {
+  const clearResult = () => {
+    request.current?.abort()
+    setAnalysisResult(null)
+    setAdvice(null)
+    setIsAnalyzing(false)
     setError("")
-    setHasAnalyzed(false)
+  }
+
+  const handleAnalyze = async () => {
+    clearResult()
 
     if (!resumeFile) {
       setError("Please upload your resume.")
@@ -33,22 +42,27 @@ function Dashboard() {
       return
     }
 
+    const controller = new AbortController()
+    request.current = controller
+    const { signal } = controller
     setIsAnalyzing(true)
-
     try {
-      const result = await analyzeResume(
-        resumeFile,
-        jobDescription
-      )
-
-      console.log("Analysis result:", result)
-
+      const result = await analyzeResume(resumeFile, jobDescription, signal)
+      if (signal.aborted) return
       setAnalysisResult(result)
-      setHasAnalyzed(true)
-    } catch (error) {
-      setError(error.message)
-    } finally {
       setIsAnalyzing(false)
+      setAdvice({recommendations: result.ai_recommendations, source: "loading"})
+      try {
+        const recommendation = await fetchRecommendations(result.recommendation_context, signal)
+        if (!signal.aborted) setAdvice(recommendation)
+      } catch {
+        if (!signal.aborted) setAdvice({recommendations: result.ai_recommendations, source: "rules"})
+      }
+    } catch (error) {
+      if (!signal.aborted) {
+        setError(error.message)
+        setIsAnalyzing(false)
+      }
     }
   }
 
@@ -61,10 +75,10 @@ function Dashboard() {
 
       <main className="main-content">
         <section className="input-section">
-          <ResumeUpload onFileSelect={setResumeFile} />
+          <ResumeUpload onFileSelect={file => { clearResult(); setResumeFile(file) }} />
 
           <JobDescription
-            onJobDescriptionChange={setJobDescription}
+            onJobDescriptionChange={value => { clearResult(); setJobDescription(value) }}
           />
         </section>
 
@@ -91,14 +105,12 @@ function Dashboard() {
           </div>
         )}
 
-        {hasAnalyzed && !isAnalyzing && (
+        {analysisResult && !isAnalyzing && (
           <>
             <section className="results-section">
               <MatchScore
                 score={analysisResult?.final_match_score ?? 0}
-                skillScore={analysisResult?.skill_match_score ?? 0}
-                semanticScore={analysisResult?.semantic_score ?? 0}
-                projectScore={analysisResult?.project_match?.project_score ?? 0}
+                breakdown={analysisResult.score_breakdown}
               />
 
               <SkillAnalysis
@@ -122,7 +134,8 @@ function Dashboard() {
             </section>
 
             <AIRecommendations
-              recommendations={analysisResult?.ai_recommendations || ""}
+              recommendations={advice?.recommendations || analysisResult.ai_recommendations}
+              source={advice?.source || "loading"}
             />
           </>
         )}

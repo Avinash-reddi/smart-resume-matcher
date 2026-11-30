@@ -19,6 +19,8 @@ function JobDescription({ onJobDescriptionChange }) {
         value={jobDescription}
         onChange={handleChange}
         placeholder="Paste the job description here..."
+        aria-label="Job description"
+        maxLength={50000}
         rows="12"
       />
 

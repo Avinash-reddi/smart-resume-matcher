@@ -1,0 +1,3 @@
+Data engineering
+Operate ETL pipelines in Airflow and Snowflake.
+Bonus skills: dbt.

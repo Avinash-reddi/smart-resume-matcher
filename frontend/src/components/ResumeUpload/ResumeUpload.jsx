@@ -12,7 +12,7 @@ function ResumeUpload({ onFileSelect }) {
       return
     }
 
-    if (file.type !== "application/pdf") {
+    if (!file.name.toLowerCase().endsWith(".pdf")) {
       setFileName("")
       onFileSelect(null)
       alert("Please select a PDF file.")
@@ -29,6 +29,7 @@ function ResumeUpload({ onFileSelect }) {
       <p>Upload your resume in PDF format</p>
 
       <input
+        aria-label="Resume PDF"
         type="file"
         accept=".pdf"
         onChange={handleFileChange}

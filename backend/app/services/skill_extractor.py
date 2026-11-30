@@ -1,41 +1,16 @@
-def extract_skills(skills_text: str):
-    skills = {}
+from backend.app.services.job_parser import KNOWN_SKILLS, find_skills
 
-    category_aliases = {
-        "data structures & algorithms": [
-            "data structures",
-            "algorithms"
-        ],
-        "oops": [
-            "object-oriented programming"
-        ]
-    }
 
-    for line in skills_text.splitlines():
-        line = line.strip()
-
-        if not line:
-            continue
-
-        if ":" not in line:
-            continue
-
-        category, values = line.split(":", 1)
-
-        category = category.strip().lower()
-        values = values.strip()
-
-        skill_list = [
-            skill.strip()
-            for skill in values.split(",")
-            if skill.strip()
-        ]
-
-        skills[category] = skill_list
-
-        # Recognize explicitly mapped category headings.
-        if category in category_aliases:
-            for skill in category_aliases[category]:
-                skill_list.append(skill)
-
-    return skills
+def extract_skills(text: str, job_skills=(), skill_section=""):
+    """Retain labeled skill lists and add evidence from the whole document."""
+    categories = {}
+    for line in skill_section.splitlines():
+        category, separator, values = line.partition(":")
+        if separator and category.strip():
+            key = category.strip().lower()
+            entries = [item.strip() for item in values.split(",") if item.strip()]
+            categories.setdefault(key, []).extend(entries)
+    extra = {part for label in job_skills for part in label.split(" or ")}.difference(KNOWN_SKILLS)
+    detected = find_skills(text, extra)
+    categories["detected"] = sorted(detected | set(categories.get("detected", [])))
+    return categories

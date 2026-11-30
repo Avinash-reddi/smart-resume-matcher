@@ -25,7 +25,7 @@ function ProjectAnalysis({ projectMatch }) {
         </div>
 
         <div className="project-score">
-          {projectMatch.project_score ?? 0}%
+          {projectMatch.scored ? `${projectMatch.project_score}%` : "Not scored"}
         </div>
       </div>
 
@@ -42,21 +42,21 @@ function ProjectAnalysis({ projectMatch }) {
         {projects.length === 0 ? (
           <p>No projects found.</p>
         ) : (
-          projects.map((project) => (
+          projects.map((project, index) => (
             <div
               className="project-item"
-              key={project.name}
+              key={`${index}-${project.name}`}
             >
               <div className="project-info">
                 <h3>{project.name}</h3>
 
                 <div className="project-match-details">
                   <span>
-                    {project.match_score}%
+                    {projectMatch.scored ? `${project.match_score}%` : "No identified job skills"}
                   </span>
 
                   <span>
-                    {project.match_level}
+                    {projectMatch.scored && project.match_level}
                   </span>
                 </div>
 

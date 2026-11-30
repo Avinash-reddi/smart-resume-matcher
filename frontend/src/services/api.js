@@ -1,26 +1,25 @@
-const API_BASE_URL = "http://127.0.0.1:8000"
+const API_BASE = (import.meta.env.VITE_API_BASE_URL || "/api").replace(/\/$/, "")
 
-export async function analyzeResume(file, jobDescription) {
-  const formData = new FormData()
-
-  formData.append("file", file)
-  formData.append("job_description", jobDescription)
-
-  const response = await fetch(
-    `${API_BASE_URL}/analyze`,
-    {
-      method: "POST",
-      body: formData
-    }
-  )
-
+async function post(path, options) {
+  const response = await fetch(API_BASE + path, {method: "POST", ...options})
   if (!response.ok) {
-    const errorData = await response.json().catch(() => null)
-
-    throw new Error(
-      errorData?.detail || "Failed to analyze resume"
-    )
+    const body = await response.json().catch(() => null)
+    throw new Error(typeof body?.detail === "string" ? body.detail : "The request failed. Please try again.")
   }
-
   return response.json()
+}
+
+export function analyzeResume(file, jobDescription, signal) {
+  const body = new FormData()
+  body.append("file", file)
+  body.append("job_description", jobDescription)
+  return post("/analyze", {body, signal})
+}
+
+export function fetchRecommendations(context, signal) {
+  return post("/recommendations", {
+    headers: {"Content-Type": "application/json"},
+    body: JSON.stringify(context),
+    signal,
+  })
 }

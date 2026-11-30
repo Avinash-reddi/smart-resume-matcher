@@ -1,28 +1,4 @@
-
-function MatchScore({
-  score = 0,
-  skillScore = 0,
-  semanticScore = 0,
-  projectScore = 0
-}) {
-  const breakdown = [
-    {
-      name: "Skill Matching",
-      score: skillScore,
-      weight: 60
-    },
-    {
-      name: "Semantic Similarity",
-      score: semanticScore,
-      weight: 20
-    },
-    {
-      name: "Project Relevance",
-      score: projectScore,
-      weight: 20
-    }
-  ]
-
+function MatchScore({ score, breakdown }) {
   return (
     <div className="result-card match-score-card">
       <h2>Match Score</h2>
@@ -31,7 +7,7 @@ function MatchScore({
         <span>{score}%</span>
       </div>
 
-      <p>Overall compatibility</p>
+      <p>Estimated match with this posting</p>
 
       <div className="score-breakdown">
         <h3>Job Match Explanation</h3>
@@ -40,7 +16,7 @@ function MatchScore({
           <div className="score-item" key={item.name}>
             <div className="score-item-header">
               <strong>{item.name}</strong>
-              <span>{item.score}%</span>
+              <span>{item.score == null ? "Not scored" : `${item.score}%`}</span>
             </div>
 
             <div className="score-bar">
@@ -52,7 +28,7 @@ function MatchScore({
 
             <small>
               Weight: {item.weight}% | Contribution: {
-                ((item.score * item.weight) / 100).toFixed(2)
+                item.contribution.toFixed(2)
               } points
             </small>
           </div>

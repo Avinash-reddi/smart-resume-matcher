@@ -1,0 +1,3 @@
+Frontend
+Deliver accessible interfaces with React, TypeScript and CSS.
+Nice to have: Cypress.

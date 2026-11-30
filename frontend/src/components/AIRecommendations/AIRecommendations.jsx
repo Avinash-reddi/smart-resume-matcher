@@ -55,7 +55,7 @@ function formatRecommendation(text) {
   });
 }
 
-function AIRecommendations({ recommendations = "" }) {
+function AIRecommendations({ recommendations = "", source }) {
   return (
     <section className="ai-section">
       <div className="ai-header">
@@ -66,9 +66,12 @@ function AIRecommendations({ recommendations = "" }) {
           </p>
         </div>
 
-        <span className="ai-badge">AI Powered</span>
+        <span role="status" className="ai-badge">
+          {source === "ollama" ? "AI Powered" : source === "loading" ? "Generating AI advice…" : "Rule-based advice"}
+        </span>
       </div>
 
+      {source === "rules" && <p className="advice-note">Local AI is unavailable. These suggestions use your match results.</p>}
       <div className="recommendation-grid">
         <div className="recommendation-card">
           {recommendations ? (

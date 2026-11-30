@@ -1,0 +1,3 @@
+Data analytics
+Investigate customer churn with SQL and Excel. Publish a Power BI report.
+Preferred skills: Tableau.

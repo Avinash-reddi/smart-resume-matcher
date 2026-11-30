@@ -1,19 +1,16 @@
 import re
 
-
 SECTION_NAMES = {
-    "summary": [
-        "summary",
-        "professional summary",
-        "profile",
-        "objective",
-        "career objective"
-    ],
+    "summary": ["summary", "professional summary", "profile", "objective", "career objective"],
     "skills": [
         "skills",
         "technical skills",
         "technical skill",
-        "core skills"
+        "core skills",
+        "key skills",
+        "skills and tools",
+        "technical proficiencies",
+        "competencies",
     ],
     "experience": [
         "experience",
@@ -22,23 +19,18 @@ SECTION_NAMES = {
         "employment",
         "internships",
         "internship",
-        "work history"
+        "work history",
     ],
-    "education": [
-        "education",
-        "academic background",
-        "qualifications"
-    ],
+    "education": ["education", "academic background", "qualifications"],
     "projects": [
         "projects",
         "personal projects",
-        "academic projects"
+        "academic projects",
+        "selected projects",
+        "key projects",
+        "project experience",
     ],
-    "certifications": [
-        "certifications",
-        "certificates",
-        "certification"
-    ]
+    "certifications": ["certifications", "certificates", "certification"],
 }
 
 
@@ -67,7 +59,7 @@ def parse_sections(text: str):
         "education": [],
         "projects": [],
         "certifications": [],
-        "other": []
+        "other": [],
     }
 
     current_section = "other"
@@ -81,14 +73,14 @@ def parse_sections(text: str):
 
             continue
 
-        detected_section = detect_section(line)
+        heading, separator, inline_text = line.partition(":")
+        detected_section = detect_section(heading)
 
         if detected_section:
             current_section = detected_section
+            if separator and inline_text.strip():
+                sections[current_section].append(inline_text.strip())
         else:
             sections[current_section].append(line)
 
-    for section in sections:
-        sections[section] = "\n".join(sections[section])
-
-    return sections
+    return {name: "\n".join(lines) for name, lines in sections.items()}

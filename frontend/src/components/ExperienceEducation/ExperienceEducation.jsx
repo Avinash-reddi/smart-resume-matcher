@@ -17,21 +17,15 @@ function ExperienceEducation({
     educationMatch?.message ||
     "Education requirement analysis"
 
+  const labels = {eligible: "Eligible", matched: "Matched", unknown: "Needs Review",
+    gap: "Gap Identified", not_specified: "Not Specified"}
   return (
     <div className="experience-education-grid">
       <div className="result-card">
         <h2>Experience</h2>
 
-        <div
-          className={`status-badge ${
-            experienceStatusValue === "eligible"
-              ? "eligible"
-              : "not-eligible"
-          }`}
-        >
-          {experienceStatusValue === "eligible"
-            ? "Eligible"
-            : "Not Eligible"}
+        <div className={`status-badge ${experienceStatusValue}`}>
+          {labels[experienceStatusValue]}
         </div>
 
         <p>
@@ -43,17 +37,15 @@ function ExperienceEducation({
           <span>Required</span>
 
           <strong>
-            {experienceRequirement?.required_years ?? 0} years
+            {experienceRequirement?.required_years == null ? "Not specified" : `${experienceRequirement.required_years} years`}
           </strong>
         </div>
 
         <div className="info-row">
-          <span>Candidate Type</span>
+          <span>Resume evidence</span>
 
           <strong>
-            {experienceStatusValue === "eligible"
-              ? "Fresher / Entry Level"
-              : "Experienced"}
+            {experienceStatus?.candidate_years == null ? "Years not identified" : `${experienceStatus.candidate_years} years`}
           </strong>
         </div>
       </div>
@@ -61,20 +53,8 @@ function ExperienceEducation({
       <div className="result-card">
         <h2>Education</h2>
 
-        <div
-          className={`status-badge ${
-            educationStatus === "matched"
-              ? "matched"
-              : educationStatus === "not_specified"
-              ? "not-specified"
-              : "not-matched"
-          }`}
-        >
-          {educationStatus === "matched"
-            ? "Matched"
-            : educationStatus === "not_specified"
-            ? "Not Specified"
-            : "Not Matched"}
+        <div className={`status-badge ${educationStatus}`}>
+          {labels[educationStatus]}
         </div>
 
         <p>{educationMessage}</p>
@@ -94,7 +74,7 @@ function ExperienceEducation({
           <strong>
             {educationFields.length > 0
               ? educationFields.join(", ")
-              : "Not applicable"}
+              : educationRequirement?.required_fields?.length ? "No matching field found" : "No field specified"}
           </strong>
         </div>
       </div>

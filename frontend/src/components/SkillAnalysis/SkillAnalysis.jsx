@@ -13,6 +13,7 @@ function SkillAnalysis({ matchedSkills = [], missingSkills = [] }) {
         </span>
       </div>
 
+      {matchedSkills.length + missingSkills.length === 0 && <p>No specific job skills were identified. This estimate uses text similarity.</p>}
       <h3>Matched Skills</h3>
 
       <div className="skill-list">

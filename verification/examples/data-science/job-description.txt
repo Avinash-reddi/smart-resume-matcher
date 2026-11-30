@@ -1,0 +1,3 @@
+Data science
+Model demand with Python, scikit-learn and hypothesis testing.
+Preferred skills: PyTorch.

@@ -1,0 +1,3 @@
+Manual QA
+Run exploratory testing and manual testing for a mobile team. Track issues in Jira.
+Preferred qualifications: TestRail.

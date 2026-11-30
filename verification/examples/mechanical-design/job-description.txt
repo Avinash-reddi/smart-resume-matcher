@@ -1,0 +1,3 @@
+Mechanical design
+Prepare manufacturing drawings using SolidWorks and AutoCAD.
+Nice to have: ANSYS.
